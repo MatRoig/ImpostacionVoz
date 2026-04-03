@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎤 Impostar la Voz — Junior Full Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./🎤 Investigación_files/css2" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f0e17;
+      --surface:   #1a1929;
+      --surface2:  #232235;
+      --border:    #2e2d45;
+      --accent:    #7c6fec;
+      --accent2:   #a78bfa;
+      --accent3:   #f472b6;
+      --text:      #e8e6f0;
+      --text-muted:#8b89a8;
+      --code-bg:   #1e1d30;
+      --green:     #34d399;
+      --yellow:    #fbbf24;
+      --red:       #f87171;
+      --radius:    12px;
+      --radius-sm: 7px;
+      --shadow:    0 4px 24px rgba(0,0,0,.45);
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --nav-w:     240px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── Layout ────────────────────────────────────────────────────────── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ───────────────────────────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--nav-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 20px;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .sidebar-logo span { color: var(--accent2); }
+
+    .sidebar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 18px 0 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: all .18s;
+      margin-bottom: 2px;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--surface2);
+      color: var(--accent2);
+    }
+    .nav-link .nav-icon { font-size: 14px; width: 20px; text-align: center; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── Main ──────────────────────────────────────────────────────────── */
+    .main {
+      margin-left: var(--nav-w);
+      flex: 1;
+      max-width: calc(900px + var(--nav-w));
+      padding: 60px 52px 80px;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────────────────── */
+    .hero {
+      margin-bottom: 56px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    /* ── Sections ──────────────────────────────────────────────────────── */
+    .section {
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .section.visible { opacity: 1; transform: none; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-icon {
+      font-size: 22px;
+      width: 44px; height: 44px;
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .section h2 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── Tables ────────────────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead tr { background: var(--surface2); }
+    thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr { background: var(--surface); border-bottom: 1px solid var(--border); transition: background .15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+    tbody td { padding: 11px 16px; vertical-align: top; color: var(--text); }
+    tbody td:first-child { font-weight: 600; color: var(--accent2); white-space: nowrap; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: .85em;
+      background: var(--code-bg);
+      color: var(--accent3);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* ── Exercise cards ────────────────────────────────────────────────── */
+    .exercises { display: flex; flex-direction: column; gap: 14px; }
+
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .ex-card:hover { border-color: var(--accent); transform: translateX(4px); }
+
+    .ex-card h3 {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .ex-card h3 .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      background: var(--surface2);
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .ex-card p { font-size: 14px; color: var(--text); line-height: 1.65; margin-bottom: 8px; }
+    .ex-card p:last-child { margin-bottom: 0; }
+    .ex-card strong { color: var(--accent2); }
+
+    .semaforo { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+    .semaforo-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+    /* ── Checklist ─────────────────────────────────────────────────────── */
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all .15s;
+      font-size: 14px;
+    }
+    .check-item:hover { background: var(--surface2); border-color: var(--accent); }
+    .check-item.checked {
+      background: rgba(124,111,236,.1);
+      border-color: var(--accent);
+      opacity: .75;
+    }
+    .check-item.checked .check-label { text-decoration: line-through; color: var(--text-muted); }
+
+    .check-box {
+      width: 18px; height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all .15s;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+    }
+    .check-item.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .check-label { flex: 1; }
+    .check-note { color: var(--text-muted); font-size: 12px; font-style: italic; }
+
+    .checklist-divider {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 10px 0 4px;
+    }
+
+    /* ── Routine ───────────────────────────────────────────────────────── */
+    .routine { display: flex; flex-direction: column; gap: 10px; }
+    .routine-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+    .routine-step:hover { background: var(--surface2); }
+
+    .step-num {
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(124,111,236,.15);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .step-text { flex: 1; }
+    .step-text strong { color: var(--accent2); }
+
+    .callout {
+      background: rgba(251,191,36,.08);
+      border: 1px solid rgba(251,191,36,.3);
+      border-left: 3px solid var(--yellow);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+    .callout strong { color: var(--yellow); }
+
+    /* ── Bonus ─────────────────────────────────────────────────────────── */
+    .bonus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      font-size: 14px;
+    }
+    .bonus-card p { margin-bottom: 12px; }
+    .bonus-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .bonus-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .bonus-list li:last-child { border-bottom: none; }
+    .bonus-list li::before { content: "→"; color: var(--accent2); font-weight: 700; flex-shrink: 0; }
+
+    /* ── Quote ─────────────────────────────────────────────────────────── */
+    .quote-block {
+      background: linear-gradient(135deg, #2d1f6e 0%, #1a103e 100%);
+      border: 1px solid rgba(167,139,250,.3);
+      border-radius: var(--radius);
+      padding: 40px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-block::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 20px;
+      font-size: 160px;
+      font-family: var(--font-head);
+      color: rgba(124,111,236,.15);
+      line-height: 1;
+    }
+    .quote-text {
+      font-family: var(--font-head);
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-text code {
+      background: rgba(244,114,182,.15);
+      color: var(--accent3);
+    }
+
+    /* ── Links ─────────────────────────────────────────────────────────── */
+    .links-grid { display: flex; flex-direction: column; gap: 10px; }
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      transition: all .2s;
+    }
+    .link-card:hover {
+      background: var(--surface2);
+      border-color: var(--accent);
+      transform: translateX(4px);
+      color: var(--accent2);
+    }
+    .link-icon {
+      width: 36px; height: 36px;
+      background: rgba(124,111,236,.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .link-meta { display: flex; flex-direction: column; }
+    .link-title { font-weight: 500; }
+    .link-dur {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .link-arrow { margin-left: auto; color: var(--text-muted); font-size: 18px; transition: transform .2s; }
+    .link-card:hover .link-arrow { transform: translateX(4px); color: var(--accent2); }
+
+    /* ── Contact ───────────────────────────────────────────────────────── */
+    .contact-cards { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-card {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all .2s;
+    }
+    .contact-card:hover { border-color: var(--accent); background: var(--surface2); color: var(--accent2); }
+    .contact-card .ci { font-size: 18px; }
+
+    /* ── Appendix ──────────────────────────────────────────────────────── */
+    .appendix { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+
+    .appendix-toggle {
+      width: 100%; text-align: left;
+      background: var(--surface2);
+      border: none;
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      transition: background .15s;
+    }
+    .appendix-toggle:hover { background: var(--border); }
+    .appendix-toggle .chevron { transition: transform .3s; font-size: 20px; color: var(--text-muted); }
+    .appendix-toggle.open .chevron { transform: rotate(180deg); }
+
+    .appendix-note {
+      background: rgba(124,111,236,.07);
+      border-left: 3px solid var(--accent);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 0 22px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .appendix-body {
+      display: none;
+      padding: 22px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .appendix-body.open { display: block; }
+
+    .appendix-body h3 {
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent2);
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .appendix-body h3:first-child { margin-top: 0; }
+    .appendix-body p { font-size: 14px; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
+    .appendix-body ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .appendix-body ul li {
+      font-size: 14px; line-height: 1.65;
+      padding-left: 16px;
+      position: relative; color: var(--text);
+    }
+    .appendix-body ul li::before { content: "·"; position: absolute; left: 0; color: var(--accent2); font-weight: 700; }
+    .appendix-body strong { color: var(--accent2); }
+    .appendix-body em { color: var(--text-muted); }
+
+    .debate-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .debate-box strong { color: var(--accent3); }
+
+    /* ── Footer ────────────────────────────────────────────────────────── */
+    .footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ── Mobile ────────────────────────────────────────────────────────── */
+    .hamburger {
+      display: none;
+      position: fixed; top: 16px; left: 16px;
+      z-index: 200;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); transition: transform .3s; }
+      .sidebar.open { transform: translateX(0); box-shadow: var(--shadow); }
+      .main { margin-left: 0; padding: 72px 20px 60px; }
+      .hamburger { display: flex; align-items: center; }
+      .hero h1 { font-size: 28px; }
+      .contact-cards { flex-direction: column; }
+    }
+
+    /* ── Divider ───────────────────────────────────────────────────────── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hamburger (mobile) -->
+<button class="hamburger" id="ham" aria-label="Menú">☰</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">🎤 Impostar<br><em><span>la Voz</span></em></div>
+  <div class="sidebar-sub">Junior Full Stack · Oratoria</div>
+
+  <span class="nav-label">Contenido</span>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#postura" class="nav-link active"><span class="nav-icon">🧍</span> Postura Corporal</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#conceptos" class="nav-link"><span class="nav-icon">🔑</span> Conceptos Clave</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#ejercicios" class="nav-link"><span class="nav-icon">🏋️</span> Ejercicios Rápidos</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#checklist" class="nav-link"><span class="nav-icon">✅</span> Checklist</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#rutina" class="nav-link"><span class="nav-icon">⏱️</span> Rutina 3 min</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#bonus" class="nav-link"><span class="nav-icon">📈</span> Bonus</a>
+
+  <span class="nav-label">Recursos</span>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#enlaces" class="nav-link"><span class="nav-icon">🔗</span> Enlaces Útiles</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#contacto" class="nav-link"><span class="nav-icon">📬</span> Contacto</a>
+  <a href="file:///C:/Users/Pc/Downloads/impostar-la-voz_1.html#apendice" class="nav-link"><span class="nav-icon">🔬</span> Apéndice Técnico</a>
+
+  <div class="sidebar-footer">
+    Hecho con 🎤 para el Bootcamp Java<br>
+    por <a href="https://github.com/MatRoig" style="color:var(--accent2);text-decoration:none">MatRoig</a>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- Hero -->
+  <header class="hero section visible" style="transition-delay: 0s;">
+    <div class="hero-tag">Bootcamp Java · Oratoria</div>
+    <h1>Impostar la voz para<br><em>Junior Full Stack</em></h1>
+    <p class="hero-desc">
+      Guía práctica para hablar con claridad, proyectar confianza y cuidar tu voz —
+      sin ser cantante ni actor. Solo mejores exposiciones y charlas técnicas.
+    </p>
+  </header>
+
+  <!-- Postura -->
+  <section class="section visible" id="postura" style="transition-delay: 0.04s;">
+    <div class="section-header">
+      <div class="section-icon">🧍</div>
+      <h2>Postura Corporal</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parte del cuerpo</th>
+            <th>Configuración ideal</th>
+            <th>Analogía Java</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pies</td>
+            <td>Separados al ancho de los hombros</td>
+            <td>Como los paréntesis del <code>main()</code>: dan estabilidad y contienen todo</td>
+          </tr>
+          <tr>
+            <td>Rodillas</td>
+            <td>Ligera y suavemente flexionadas (NUNCA bloqueadas)</td>
+            <td>El soft de una prueba unitaria: flexibles, no rígidas</td>
+          </tr>
+          <tr>
+            <td>Peso</td>
+            <td>Distribuido equitativamente en ambos pies</td>
+            <td>Un <code>HashMap</code> balanceado: nada carga más de un lado</td>
+          </tr>
+          <tr>
+            <td>Columna</td>
+            <td>Recta pero no rígida. Imagina un hilo tirando de la coronilla hacia arriba</td>
+            <td>Tu stack trace: ordenado y alineado</td>
+          </tr>
+          <tr>
+            <td>Hombros</td>
+            <td>Hacia abajo, sin forzar (relájalos, no los subas)</td>
+            <td>garbage collector: suéltalos, no los fuerces</td>
+          </tr>
+          <tr>
+            <td>Brazos</td>
+            <td>Caen naturalmente a los lados cuando no gesticulas</td>
+            <td>Estado idle de un hilo: en reposo pero listo para actuar</td>
+          </tr>
+          <tr>
+            <td>Cabeza</td>
+            <td>Nivelada, barbilla paralela al suelo y mira por sobre las cabezas del público</td>
+            <td>Un <code>equals()</code> bien implementado: sin sesgos hacia arriba (soberbia) ni hacia abajo (inseguridad)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Conceptos Clave -->
+  <section class="section visible" id="conceptos" style="transition-delay: 0.08s;">
+    <div class="section-header">
+      <div class="section-icon">🔑</div>
+      <h2>Conceptos Clave</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Analogía técnica</th>
+            <th>En criollo (para tu día a día)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Apoyo</td>
+            <td>La fuente de alimentación (PSU) de tu voz. Sin un buen PSU, el PC se apaga.</td>
+            <td>Usar el diafragma y la musculatura abdominal e intercostal para controlar el flujo del aire.</td>
+          </tr>
+          <tr>
+            <td>Colocación</td>
+            <td>El scope de una variable. Si la declaras mal, no funciona donde esperas.</td>
+            <td>Hacer que la voz "vibre" donde debe (máscara facial, no garganta). Así no te duele después.</td>
+          </tr>
+          <tr>
+            <td>Proyección</td>
+            <td>El <code>System.out.println()</code> bien configurado. Que llegue a todos sin distorsión.</td>
+            <td>Que te escuche el de atrás sin tener que gritar (como ajustar el volumen de la consola).</td>
+          </tr>
+          <tr>
+            <td>Impostación</td>
+            <td>El <code>main</code> bien escrito: todo en su lugar, nada sobra, nada falta.</td>
+            <td>El equilibrio entre apoyo, colocación y proyección sin esfuerzo. Tu voz en modo "óptimo".</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Ejercicios -->
+  <section class="section" id="ejercicios" style="transition-delay: 0.12s;">
+    <div class="section-header">
+      <div class="section-icon">🏋️</div>
+      <h2>Ejercicios Rápidos</h2>
+    </div>
+    <div class="exercises">
+
+      <div class="ex-card">
+        <h3>🔹 Dicción <span class="tag">Activemos la musculatura facial</span></h3>
+        <p>Di la frase <strong>"PISO RESBALOSO"</strong>, comienza a una velocidad normal, pero la idea es intentar decirlo lo más rápido posible. Cuida la dicción que se entiendan claramente las consonantes, que los sonidos no se mezclen unos con otros. Hazlo por unos 10-15 segundos.</p>
+      </div>
+
+      <div class="ex-card">
+        <h3>🔹 Apoyo <span class="tag">Uso controlado del aire</span></h3>
+        <p>Ejercicio del <strong>"soplido controlado"</strong>: Pon una mano en el abdomen. Inspira como si olieras una flor (sin levantar hombros). Al exhalar, haz <strong>ssss</strong> como una fuga de aire controlada. Busca que dure 15-20 segundos.</p>
+      </div>
+
+      <div class="ex-card">
+        <h3>🔹 Colocación <span class="tag">Ubica los resonadores</span></h3>
+        <p><strong>El bostezo inicial:</strong> Bosteza de verdad y nota dónde se abre la parte de atrás de tu boca. Luego habla sintiendo esa misma apertura.</p>
+        <p><strong>Mmm de motor:</strong> Di <strong>"mmm-hmm"</strong> como cuando asientes. Luego habla manteniendo esa vibración en labios y nariz. Tu voz sonará más clara.</p>
+      </div>
+
+      <div class="ex-card">
+        <h3>🔹 Proyección <span class="tag">Evita forzar, potencia natural</span></h3>
+        <p>La regla del semáforo:</p>
+        <div class="semaforo">
+          <div class="semaforo-item">🟢 <strong>Verde:</strong> habla normal.</div>
+          <div class="semaforo-item">🟡 <strong>Amarillo:</strong> habla como si lo hicieras a 5 metros (sin forzar).</div>
+          <div class="semaforo-item">🔴 <strong>Rojo:</strong> gritar (nunca necesario).</div>
+        </div>
+        <p><strong>Prueba real:</strong> Pídele a un compañero que se ponga al fondo del aula. Explica algo técnico tipo <em>"Java no es lo mismo que JavaScript"</em>. Si no te escucha, no grites: mejora el apoyo.</p>
+      </div>
+
+      <div class="ex-card">
+        <h3>🔹 Impostación <span class="tag">Ejercicio integrador</span></h3>
+        <p>El estado <strong>"idle"</strong> de tu voz, como cuando el programa espera entrada.</p>
+        <p>Es la suma de lo anterior. Es tu cuerpo listo y dispuesto a emitir sonido de forma eficiente.</p>
+        <p><strong>Ejercicio integrador:</strong> Ponte en postura, haz el soplido <strong>"ssss"</strong> (apoyo), luego el <strong>"mmm-hmm"</strong> (colocación), y ahora di en voz alta: <em>"En Java, todo es un objeto."</em> Sin forzar, sin gritar. ¿Llegó al fondo del aula? Eso es impostación.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Checklist -->
+  <section class="section" id="checklist" style="transition-delay: 0.16s;">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <h2>Checklist de 10 segundos</h2>
+    </div>
+    <div class="checklist" id="checklistItems">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">¿Pies separados? <span class="check-note">(como los corchetes de un array: contienen)</span></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">¿Rodillas sin bloquear? <span class="check-note">(como un Optional: flexibles, nunca null)</span></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">¿Peso en ambos pies? <span class="check-note">(como un buen equals simétrico)</span></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">¿Espalda recta sin rigidez? <span class="check-note">(código limpio: ordenado pero natural)</span></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">¿Hombros hacia abajo? <span class="check-note">(como cerrar recursos: suelta lo que sobra)</span></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">¿Brazos y manos relajadas y abiertas? <span class="check-note">(transparencia total, como código abierto)</span></span>
+      </div>
+
+      <div class="checklist-divider">Ahora mentalízate:</div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">Cuerpo ligero y enraizado.</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">Respirar desde la tierra, respiro con todo el cuerpo → <strong>apoyo OK.</strong></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">Voz ligera y relajada, no nasal ni apretada → <strong>colocación OK.</strong></span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-label">Llego al fondo del aula sin esfuerzo → <strong>proyección OK.</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Rutina -->
+  <section class="section" id="rutina" style="transition-delay: 0.2s;">
+    <div class="section-header">
+      <div class="section-icon">⏱️</div>
+      <h2>Rutina de 3 minutos antes de una exposición</h2>
+    </div>
+    <div class="routine">
+      <div class="routine-step">
+        <span class="step-num">30s</span>
+        <span class="step-text"><strong>PISO RESBALOSO</strong></span>
+      </div>
+      <div class="routine-step">
+        <span class="step-num">30s</span>
+        <span class="step-text">Bostezo + <strong>"mmm-hmm"</strong> → colocación</span>
+      </div>
+      <div class="routine-step">
+        <span class="step-num">30s</span>
+        <span class="step-text">Soplido <strong>"ssss"</strong> con abdomen → apoyo</span>
+      </div>
+      <div class="routine-step">
+        <span class="step-num">30s</span>
+        <span class="step-text">
+          Repite la misma frase cambiando énfasis:<br>
+          <span style="color:var(--text-muted);font-size:13px">
+            · "La <strong>CLASE</strong> es abstracta" (énfasis en clase)<br>
+            · "La clase es <strong>ABSTRACTA</strong>" (énfasis en el concepto)
+          </span>
+        </span>
+      </div>
+      <div class="routine-step">
+        <span class="step-num">1 min</span>
+        <span class="step-text">Lee tu slide más importante proyectando hacia la pared más distante (3 ~ 6 metros)</span>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>💧 NOTA:</strong> Recuerda mantenerte hidratado, toma un vaso de agua a temperatura ambiente. El agua fría es como hacer un cold restart sin querer: contrae lo que necesita estar relajado.
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Bonus -->
+  <section class="section" id="bonus" style="transition-delay: 0.24s;">
+    <div class="section-header">
+      <div class="section-icon">📈</div>
+      <h2>Bonus: métrica de mejora</h2>
+    </div>
+    <div class="bonus-card">
+      <p>Grábate 1 min explicando qué es una clase o herencia (o cualquier otro concepto) como si se lo contaras a otro estudiante. Luego de 1 semana haciendo los ejercicios, grábate de nuevo.</p>
+      <p>Compara:</p>
+      <ul class="bonus-list">
+        <li>¿Se te entendió mejor?</li>
+        <li>¿Terminaste con la garganta relajada?</li>
+        <li>¿Tuviste que repetir menos veces una idea?</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Quote -->
+  <section class="section" style="transition-delay: 0.28s;">
+    <div class="quote-block">
+      <p class="quote-text">
+        "Tu voz es el <code>System.out.println()</code> de tu mente.<br>
+        Si no la configuras bien, la salida no será precisa."
+      </p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Enlaces -->
+  <section class="section" id="enlaces" style="transition-delay: 0.32s;">
+    <div class="section-header">
+      <div class="section-icon">🔗</div>
+      <h2>Enlaces Útiles</h2>
+    </div>
+    <div class="links-grid">
+      <a class="link-card" href="https://www.youtube.com/watch?v=TKYezhWJtMU" target="_blank" rel="noopener">
+        <div class="link-icon">🫁</div>
+        <div class="link-meta">
+          <span class="link-title">Cómo RESPIRAR correctamente al hablar en público</span>
+          <span class="link-dur">YouTube · 3 min</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=3WdCrAvF0vE" target="_blank" rel="noopener">
+        <div class="link-icon">🎤</div>
+        <div class="link-meta">
+          <span class="link-title">Cómo IMPOSTAR LA VOZ</span>
+          <span class="link-dur">YouTube · 4 min</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=RehoD8jw7mI" target="_blank" rel="noopener">
+        <div class="link-icon">🔍</div>
+        <div class="link-meta">
+          <span class="link-title">Como encontrar tu verdadera voz en 3 pasos</span>
+          <span class="link-dur">YouTube · 18 min</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/watch?v=5CHmUGHubY4&amp;list=PLC6clFX04BGMr48dpbdYX2v0EzRA9Hgd7" target="_blank" rel="noopener">
+        <div class="link-icon">🗣️</div>
+        <div class="link-meta">
+          <span class="link-title">5 Ejercicios de Voz y Oratoria para Hablar en Público</span>
+          <span class="link-dur">YouTube · 6 min</span>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Contacto -->
+  <section class="section" id="contacto" style="transition-delay: 0.36s;">
+    <div class="section-header">
+      <div class="section-icon">📬</div>
+      <h2>¿Dudas? / ¿Consultas?</h2>
+    </div>
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:matfroig@gmail.com">
+        <span class="ci">✉️</span> Gmail
+      </a>
+      <a class="contact-card" href="https://github.com/MatRoig" target="_blank" rel="noopener">
+        <span class="ci">🐙</span> GitHub
+      </a>
+      <a class="contact-card" href="https://linkedin.com/in/matias-flores-roig-9a218a302/" target="_blank" rel="noopener">
+        <span class="ci">💼</span> LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- Apéndice -->
+  <section class="section" id="apendice" style="transition-delay: 0.4s;">
+    <div class="section-header">
+      <div class="section-icon">🔬</div>
+      <h2>Apéndice: Descripción Técnica <em style="font-size:14px;color:var(--text-muted);font-style:italic">(Para los curiosos)</em></h2>
+    </div>
+    <div class="appendix">
+      <button class="appendix-toggle" id="appendixBtn" onclick="toggleAppendix()">
+        <span>Ver descripción técnica detallada</span>
+        <span class="chevron">⌄</span>
+      </button>
+      <div class="appendix-body" id="appendixBody">
+        <div class="appendix-note">
+          Esta sección es opcional. Si quieres entender <em>por qué</em> funcionan los ejercicios a nivel fisiológico, acá está la explicación más técnica.
+        </div>
+
+        <h3>1. Apoyo (Support)</h3>
+        <p>Desde una perspectiva técnica, el apoyo se refiere al equilibrio óptimo entre la presión del aire subglótico (generada por la espiración) y la resistencia de los pliegues vocales (cierre glótico). A menudo se describe erróneamente como "sostener la voz con el diafragma", pero dado que el diafragma es un músculo inspiratorio, la definición más precisa implica la co-contracción de la musculatura abdominal y torácica durante la espiración para controlar la salida del aire.</p>
+        <ul>
+          <li><strong>Mecanismo Fisiológico:</strong> No se trata de "empujar" el aire, sino de gestionar la presión de soporte (appoggio en la escuela italiana). Consiste en inhalar permitiendo que el diafragma descienda y, al exhalar, retrasar el ascenso del mismo mediante la contracción de los músculos abdominales y los intercostales internos. Esto crea una columna de aire estable que actúa como fuente de energía para los pliegues vocales sin necesidad de forzar la laringe.</li>
+          <li><strong>Función:</strong> Proporcionar un flujo de aire constante y eficiente que permita a los pliegues vocales vibrar a frecuencias específicas (altura tonal) con el mínimo esfuerzo laríngeo. Un buen apoyo elimina la necesidad de "empujar" el pecho o apretar la garganta para alcanzar notas agudas o intensas.</li>
+          <li><strong>Consecuencias de la falta de apoyo:</strong> Sin apoyo, el intérprete recurre a la tensión compensatoria en el cuello, la mandíbula o la lengua, lo que lleva rápidamente a la fatiga vocal, falta de control del vibrato y afonía.</li>
+        </ul>
+
+        <h3>2. Colocación (Placement)</h3>
+        <p>La colocación es quizás el concepto más subjetivo y sensorial de la técnica vocal. Físicamente, se refiere a la sensación táctil y vibratoria que el sonido produce en los huesos y cavidades del cráneo (senos frontales, cavidad nasal, paladar duro) debido a la simpatía de resonancia.</p>
+        <div class="debate-box">
+          <strong>El Debate Académico:</strong> Científicamente, la voz no puede "colocarse" en un lugar físico como si fuera un objeto; el sonido es una onda que se origina en la laringe y se filtra a través del tracto vocal. Sin embargo, la pedagogía vocal utiliza la "colocación" como una herramienta psicológica y kinestésica para modificar la forma del tracto vocal.
+        </div>
+        <p><strong>Tipos de Colocación:</strong></p>
+        <ul>
+          <li><strong>Colocación Anterior (Forward Placement):</strong> Se busca dirigir mentalmente el haz de sonido hacia los dientes incisivos superiores o el paladar duro. Esto activa los senos faciales y suele producir un sonido más brillante, directo y eficiente energéticamente.</li>
+          <li><strong>Colocación Posterior:</strong> Asociada a la sensación de la voz en la garganta o el velo del paladar (parte blanda), suele resultar en un sonido más oscuro o apagado si no se compensa con espacio faríngeo.</li>
+          <li><strong>Utilidad Pedagógica:</strong> Decirle a un alumno "coloca la voz en la máscara" (nariz y pómulos) es una orden sensorial para ajustar la laringe, elevar el velo del paladar y crear el espacio de resonancia adecuado sin entrar en complejos detalles fisiológicos.</li>
+        </ul>
+
+        <h3>3. Proyección (Projection)</h3>
+        <p>La proyección es el resultado acústico del apoyo y la colocación. Se define como la capacidad de la voz de ser escuchada claramente a distancia (en un teatro sin micrófono) o de "cortar" una mezcla densa en un estudio de grabación, sin necesidad de gritar.</p>
+        <ul>
+          <li><strong>Mecanismo:</strong> Contrario a la creencia popular, la voz no es un láser (proyección rectilínea), sino que se comporta como una onda esférica que se irradia en todas direcciones desde la boca y la cabeza. Para que esa onda viaje lejos, debe ser rica en armónicos agudos (frecuencias de 2kHz a 4kHz).</li>
+          <li><strong>Proyección vs. Volumen:</strong> El error más común es confundir proyección con volumen. Gritar (aumentar la amplitud de forma brusca) satura el aire, golpea los pliegues vocales violentamente y genera una distorsión desagradable que no viaja bien, además de causar daño orgánico como nódulos o pólipos.</li>
+          <li><strong>La Clave:</strong> La verdadera proyección se logra a través de un sonido enfocado. Al utilizar la colocación anterior, se maximiza la eficiencia de los resonadores. Un sonido bien proyectado parece "llevar" menos esfuerzo para quien habla, pero resulta mucho más penetrante para quien escucha.</li>
+        </ul>
+
+        <h3>4. Impostación</h3>
+        <p>Este es un término técnico proveniente de la escuela lírica italiana ("impostazione della voce") y es el más complejo de definir, pues abarca la integración de los tres puntos anteriores.</p>
+        <p>La impostación es el ajuste óptimo de la laringe y los resonadores para lograr la máxima calidad tímbrica con el mínimo esfuerzo muscular. Es el "sweet spot" técnico donde la respiración, la emisión y la resonancia están en perfecto equilibrio.</p>
+        <p><strong>Características de la Voz Impostada:</strong></p>
+        <ul>
+          <li><strong>Descompresión:</strong> La sensación de que la garganta está abierta y libre, sin "nudo" ni presión.</li>
+          <li><strong>Frecuencia Fundamental Fuerte:</strong> La laringe produce un sonido rico en armónicos.</li>
+          <li><strong>Filtro Eficiente:</strong> El tracto vocal (faringe, boca) está configurado para potenciar las frecuencias deseables (formantes) sin absorber la energía del sonido.</li>
+          <li><strong>Estado Físico:</strong> Cuando la voz está bien impostada, se siente como si el sonido "flotara" sobre el aliento. Se reduce la tensión en los músculos extrínsecos de la laringe, permitiendo que los músculos intrínsecos trabajen libremente.</li>
+          <li><strong>El Objetivo Final:</strong> La impostación permite al hablante transitar entre registros sin rupturas audibles, logrando un sonido homogéneo en toda su extensión vocal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Hecho con 🎤 para el Bootcamp Java · <a href="https://github.com/MatRoig" style="color:var(--accent2);text-decoration:none">MatRoig</a>
+  </footer>
+
+</main>
+
+<script>
+  // ── Sidebar toggle (mobile) ──────────────────────────────────────────────
+  const ham     = document.getElementById('ham');
+  const sidebar = document.getElementById('sidebar');
+  ham.addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('.nav-link').forEach(l =>
+    l.addEventListener('click', () => sidebar.classList.remove('open'))
+  );
+
+  // ── Active nav link on scroll ────────────────────────────────────────────
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-link');
+  const observer  = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // ── Fade-in on scroll ────────────────────────────────────────────────────
+  const fadeObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        fadeObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section').forEach((s, i) => {
+    s.style.transitionDelay = `${i * 0.04}s`;
+    fadeObs.observe(s);
+  });
+
+  // ── Checklist ────────────────────────────────────────────────────────────
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    el.querySelector('.check-box').textContent =
+      el.classList.contains('checked') ? '✓' : '';
+  }
+
+  // ── Appendix toggle ──────────────────────────────────────────────────────
+  function toggleAppendix() {
+    const btn  = document.getElementById('appendixBtn');
+    const body = document.getElementById('appendixBody');
+    btn.classList.toggle('open');
+    body.classList.toggle('open');
+    btn.querySelector('span:first-child').textContent =
+      btn.classList.contains('open')
+        ? 'Ocultar descripción técnica'
+        : 'Ver descripción técnica detallada';
+  }
+</script>
+
+
+
+</body></html>
